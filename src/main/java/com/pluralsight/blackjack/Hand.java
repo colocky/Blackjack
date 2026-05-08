@@ -9,31 +9,60 @@ public class Hand {
         cards = new ArrayList<>();
     }
 
-    // A Card is dealt to the Hand and the Hand is responsible
-    // to store the card
     public void deal(Card card) {
-        cards.add(card);
+        if (card != null) {
+            cards.add(card);
+        }
     }
 
     public int getSize() {
         return cards.size();
     }
 
-    // The Hand uses the methods of each card to determine
-    // the value of each card - and adds up all values
     public int getValue() {
         int value = 0;
+        int aceCount = 0;
 
         for (Card card : cards) {
-            if (!card.isFaceUp()) {
+            boolean wasFaceDown = !card.isFaceUp();
+
+            if (wasFaceDown) {
                 card.flip();
-                value += card.getPointValue();
+            }
+
+            value += card.getPointValue();
+
+            if (card.getValue().equals("A")) {
+                aceCount++;
+            }
+
+            if (wasFaceDown) {
                 card.flip();
-            } else {
-                value += card.getPointValue();
             }
         }
 
+        // Convert Aces from 11 to 1 if needed
+        while (value > 21 && aceCount > 0) {
+            value -= 10;
+            aceCount--;
+        }
+
         return value;
+    }
+
+    public boolean isBust() {
+        return getValue() > 21;
+    }
+
+    public void showHand() {
+        for (Card card : cards) {
+            if (!card.isFaceUp()) {
+                card.flip();
+            }
+
+            System.out.println(card.getValue() + " of " + card.getSuit());
+        }
+
+        System.out.println("Hand value: " + getValue());
     }
 }
