@@ -60,7 +60,46 @@ public class Hand {
                 card.flip();
             }
 
-            System.out.println(card.getValue() + " of " + card.getSuit());
+            String value = card.getValue();
+            String suit = card.getSuit();
+
+            String suitSymbol;
+
+            switch (suit) {
+                case "Hearts":
+                    suitSymbol = "♥";
+                    break;
+                case "Diamonds":
+                    suitSymbol = "♦";
+                    break;
+                case "Spades":
+                    suitSymbol = "♠";
+                    break;
+                case "Clubs":
+                    suitSymbol = "♣";
+                    break;
+                default:
+                    suitSymbol = "?";
+                    break;
+            }
+
+            String leftValue;
+            String rightValue;
+
+            if (value.length() == 1) {
+                leftValue = value + " ";
+                rightValue = " " + value;
+            } else {
+                leftValue = value;
+                rightValue = value;
+            }
+
+            System.out.println("┌─────────┐");
+            System.out.println("│" + leftValue + "       │");
+            System.out.println("│         │");
+            System.out.println("│    " + suitSymbol + "    │");
+            System.out.println("│       " + rightValue + "│");
+            System.out.println("└─────────┘");
         }
 
         System.out.println("Hand value: " + getValue());

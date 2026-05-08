@@ -75,6 +75,7 @@ public class App {
         // Determine winner
         Player winner = null;
         int bestScore = 0;
+        boolean tie = false;
 
         for (Player player : players) {
             int score = player.getHand().getValue();
@@ -82,9 +83,14 @@ public class App {
             System.out.println();
             player.showHand();
 
-            if (score <= 21 && score > bestScore) {
-                bestScore = score;
-                winner = player;
+            if (score <= 21) {
+                if (score > bestScore) {
+                    bestScore = score;
+                    winner = player;
+                    tie = false;
+                } else if (score == bestScore) {
+                    tie = true;
+                }
             }
         }
 
@@ -92,9 +98,10 @@ public class App {
 
         if (winner == null) {
             System.out.println("Everyone busted. No winner.");
+        } else if (tie) {
+            System.out.println("There is a tie at " + bestScore + " points!");
         } else {
             System.out.println("The winner is " + winner.getName() + " with " + bestScore + " points!");
         }
-        System.out.println("Remaining cards on the deck: " + deck.getSize());
     }
 }
